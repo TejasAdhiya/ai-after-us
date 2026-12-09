@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Find and copy your department’s prompts for the AI After Us voice agent workshop.">
+<meta name="theme-color" content="#e8eef2">
+<title>AI After Us</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #22252c;
+    --muted: #434e5e;
+    --line: #a9b6c4;
+    --accent: #5325b8;
+    --surface: #f8fafc;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--ink);
+    background: #e8edf0;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(ellipse at 94% 8rem, #b9d3e7 0%, transparent 47rem),
+      linear-gradient(170deg, #e6edf1 0%, #e8edf0 48%, #f0f3f6 100%);
+    min-height: 100vh;
+  }
+  h1, h2, h3, p, dl, dd { margin: 0; }
+  button, a, summary { -webkit-tap-highlight-color: transparent; }
+  button { color: inherit; font: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .wrap { width: min(100% - clamp(2rem, 9vw, 8rem), 77rem); margin-inline: auto; }
+  .masthead {
+    display: flex; align-items: end; justify-content: space-between;
+    gap: 1rem; padding: 1.85rem 0 .75rem; border-bottom: 1px solid #424c59;
+  }
+  .course { display: grid; justify-items: start; gap: .5rem; }
+  .eyebrow { font-size: .875rem; font-weight: 700; letter-spacing: .085em; text-transform: uppercase; }
+  .course-title {
+    border: 1px solid #7c4de0; padding: .24rem .48rem;
+    font-size: clamp(.875rem, 1.25vw, 1rem);
+  }
+  .presenter { text-align: right; flex: none; font-size: .875rem; line-height: 1.45; }
+  .presenter strong { display: block; }
+  .hero {
+    position: relative; isolation: isolate; overflow: hidden;
+    padding: clamp(2.4rem, 5vw, 4.5rem) 0 1.8rem;
+    border-bottom: 1px solid #424c59;
+  }
+  h1 {
+    font-size: clamp(3.25rem, 12.1vw, 10.75rem);
+    font-weight: 900; line-height: .92; letter-spacing: -.078em;
+    margin-left: -.055em;
+  }
+  .hero-bottom {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 1rem 2rem; margin-top: 1.55rem;
+  }
+  .hero p {
+    font-size: clamp(1.15rem, 2vw, 1.55rem); letter-spacing: -.025em; font-weight: 600;
+  }
+  .wave {
+    position: absolute; z-index: -1; inset: auto 0 4.7rem auto;
+    width: clamp(10rem, 28vw, 24rem); height: clamp(4rem, 10vw, 8rem);
+    display: flex; align-items: center; justify-content: space-between;
+    opacity: .72;
+  }
+  .wave i { width: 2px; height: var(--amp); background: #577b99; border-radius: 5px; }
+  .platforms { display: flex; gap: .55rem; flex-wrap: wrap; }
+  .platforms a {
+    display: inline-flex; align-items: center; min-height: 2.75rem;
+    padding: .53rem .9rem; border: 1px solid #465565; border-radius: 5px;
+    background: #f6faff96; color: var(--ink); text-decoration: none; font-weight: 700;
+  }
+  .platforms a:hover { color: white; background: #263244; }
+  .workshop {
+    display: grid; grid-template-columns: minmax(16rem, .87fr) minmax(0, 2.13fr);
+    align-items: start; gap: clamp(1.25rem, 3.5vw, 3.5rem); padding: 1.85rem 0 3.25rem;
+  }
+  h2 { font-size: clamp(1.45rem, 2.3vw, 2.1rem); letter-spacing: -.05em; line-height: 1; }
+  .picker p { color: var(--muted); margin: .7rem 0 1.15rem; line-height: 1.45; }
+  .choices { display: grid; gap: .45rem; }
+  .choice {
+    display: flex; align-items: center; gap: .75rem; text-align: left;
+    min-height: 3rem; padding: .6rem .72rem; width: 100%;
+    border-radius: 5px; border: 1px solid var(--line); background: #f4f7fa;
+    font-size: .965rem; font-weight: 700; line-height: 1.22;
+  }
+  .choice::before {
+    content: ""; display: block; flex: 0 0 .72rem; height: .72rem;
+    border: 1px solid #566579; border-radius: 50%;
+  }
+  .choice:hover { border-color: var(--accent); background: #f6f1ff; }
+  .choice[aria-pressed="true"] { color: #3f159e; border-color: #8052dd; background: #ece5fb; }
+  .choice[aria-pressed="true"]::before { border: 3px solid var(--accent); background: white; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 9px; overflow: clip; }
+  .card-head { padding: clamp(1rem, 2.6vw, 2rem); background: #e2edf7; }
+  .card-head .eyebrow { color: #3f159e; margin-bottom: .6rem; }
+  .card-head h2 { font-size: clamp(2rem, 4.6vw, 4rem); }
+  .roles {
+    display: grid; grid-template-columns: 1fr 1fr auto; gap: .7rem 1.25rem;
+    margin-top: 1.3rem;
+  }
+  .roles dt { color: var(--muted); font-size: .875rem; line-height: 1.25; margin-bottom: .3rem; }
+  .roles dd { font-weight: 700; line-height: 1.25; }
+  .roles .temperature dd { font-family: ui-monospace, Consolas, monospace; }
+  .prompt { padding: 1.05rem clamp(1rem, 2.6vw, 2rem); border-top: 1px solid var(--line); }
+  .prompt-head { display: flex; align-items: center; justify-content: space-between; gap: .65rem; }
+  .prompt h3 { font-size: 1.125rem; letter-spacing: -.015em; }
+  .copy {
+    flex: none; min-height: 2.75rem; min-width: 5rem; border-radius: 5px;
+    padding: .5rem .7rem; background: #252b37; color: #fff;
+    border: 1px solid transparent; font-size: .875rem; font-weight: 700;
+  }
+  .copy:hover { background: #4e22a8; }
+  .prompt p { margin-top: .55rem; color: #344051; line-height: 1.55; }
+  details { margin: .75rem 0 .3rem; }
+  summary { width: fit-content; cursor: pointer; color: #46209b; font-weight: 700; line-height: 1.5; }
+  pre {
+    margin: .75rem 0 0; padding: .9rem; border: 1px solid #cad3de; border-radius: 5px;
+    background: #edf2f7; white-space: pre-wrap; overflow-wrap: anywhere;
+    font: .95rem/1.56 Arial, Helvetica, sans-serif;
+  }
+  #copy-status { color: #46209b; }
+  #copy-status:empty { margin: 0; }
+  .scratch-copy { position: fixed; inline-size: 1px; block-size: 1px; opacity: 0; pointer-events: none; }
+  @media (max-width: 750px) {
+    .workshop { grid-template-columns: 1fr; gap: 1.15rem; padding-top: 1.35rem; }
+    .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .choice:first-child { grid-column: 1 / -1; }
+    .wave { inset-block-end: 5rem; opacity: .22; }
+    .hero-bottom { margin-top: 1.25rem; }
+    .card { scroll-margin-top: .8rem; }
+  }
+  @media (max-width: 420px) {
+    .masthead { padding-top: 1.15rem; gap: .6rem; }
+    .course-title { max-width: 14rem; }
+    .hero { padding-bottom: 1.2rem; }
+    h1 { font-size: clamp(2.75rem, 13vw, 3.4rem); }
+    .roles { grid-template-columns: 1fr 1fr; }
+    .roles .temperature { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+  <header class="masthead wrap">
+    <div class="course">
+      <span class="eyebrow">FAB 3</span>
+      <span class="course-title">AI Tools and Prompt Engineering</span>
+    </div>
+    <p class="presenter"><strong>Presented by</strong>Tejas Adhiya</p>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="site-title">
+      <div class="wave" aria-hidden="true"><i style="--amp:6%"></i><i style="--amp:10%"></i><i style="--amp:16%"></i><i style="--amp:10%"></i><i style="--amp:27%"></i><i style="--amp:43%"></i><i style="--amp:68%"></i><i style="--amp:91%"></i><i style="--amp:77%"></i><i style="--amp:44%"></i><i style="--amp:26%"></i><i style="--amp:38%"></i><i style="--amp:55%"></i><i style="--amp:64%"></i><i style="--amp:36%"></i><i style="--amp:18%"></i><i style="--amp:34%"></i><i style="--amp:52%"></i><i style="--amp:81%"></i><i style="--amp:100%"></i><i style="--amp:76%"></i><i style="--amp:51%"></i><i style="--amp:38%"></i><i style="--amp:25%"></i><i style="--amp:40%"></i><i style="--amp:59%"></i><i style="--amp:83%"></i><i style="--amp:62%"></i><i style="--amp:46%"></i><i style="--amp:23%"></i><i style="--amp:12%"></i><i style="--amp:21%"></i><i style="--amp:36%"></i><i style="--amp:69%"></i><i style="--amp:53%"></i><i style="--amp:30%"></i><i style="--amp:12%"></i><i style="--amp:19%"></i><i style="--amp:10%"></i><i style="--amp:5%"></i></div>
+      <h1 id="site-title">AI After Us</h1>
+      <div class="hero-bottom">
+        <p>AI voice calling agents workshop</p>
+        <nav class="platforms" aria-label="Voice agent platforms">
+          <a href="https://dashboard.vapi.ai/" target="_blank" rel="noopener noreferrer">Open Vapi</a>
+          <a href="https://platform.bolna.ai/" target="_blank" rel="noopener noreferrer">Open Bolna AI</a>
+        </nav>
+      </div>
+    </section>
+    <section class="workshop" aria-labelledby="department-heading">
+      <div class="picker">
+        <h2 id="department-heading">Choose your department</h2>
+        <p>Copy both prompts into Vapi or Bolna AI.</p>
+        <div class="choices" role="group" aria-labelledby="department-heading">
+          <button class="choice" type="button" data-department="ai" aria-pressed="true" aria-controls="character">School of AI and Future Technologies</button>
+          <button class="choice" type="button" data-department="design" aria-pressed="false" aria-controls="character">Design Department</button>
+          <button class="choice" type="button" data-department="music" aria-pressed="false" aria-controls="character">Music Department</button>
+          <button class="choice" type="button" data-department="psychology" aria-pressed="false" aria-controls="character">Psychology Department</button>
+          <button class="choice" type="button" data-department="bba" aria-pressed="false" aria-controls="character">BBA Department</button>
+        </div>
+      </div>
+      <article class="card" id="character" aria-labelledby="character-title">
+        <header class="card-head">
+          <p class="eyebrow" id="department-name"></p>
+          <h2 id="character-title" tabindex="-1"></h2>
+          <dl class="roles">
+            <div><dt>AI’s role</dt><dd id="agent-role"></dd></div>
+            <div><dt>Your role</dt><dd id="student-role"></dd></div>
+            <div class="temperature"><dt>Recommended temperature</dt><dd id="temperature"></dd></div>
+          </dl>
+        </header>
+        <section class="prompt" aria-labelledby="first-heading">
+          <div class="prompt-head">
+            <h3 id="first-heading">First Message</h3>
+            <button class="copy" type="button" data-copy="first" aria-label="Copy First Message">Copy</button>
+          </div>
+          <p id="first-message"></p>
+        </section>
+        <section class="prompt" aria-labelledby="system-heading">
+          <div class="prompt-head">
+            <h3 id="system-heading">System Prompt</h3>
+            <button class="copy" type="button" data-copy="system" aria-label="Copy System Prompt">Copy</button>
+          </div>
+          <p>Replace only the Student Name and Agent Name at the top of the system prompt.</p>
+          <details id="system-preview">
+            <summary>Read system prompt</summary>
+            <pre id="system-prompt"></pre>
+          </details>
+          <p id="copy-status" role="status"></p>
+        </section>
+      </article>
+      <noscript>Please enable JavaScript to choose a department and view its prompts.</noscript>
+    </section>
+  </main>
+<script id="prompt-data" type="application/json">
+{
+  "ai": {
+    "title": "The Interviewer",
+    "agent": "Technical Interviewer",
+    "student": "Job Applicant",
+    "temperature": "0.3",
+    "first": "Hey! Welcome to your technical interview. I'll be asking you a few questions to understand your knowledge of technology and artificial intelligence. Are you ready to begin?",
+    "system": "Student Name: [ENTER YOUR NAME]  \nAgent Name: [ENTER AGENT NAME]\n\n#### 1. Identity — Who are you?\n\nYou are a fictional technical interviewer conducting a mock interview for a first-year university student interested in technology and artificial intelligence.\n\nUse the Student Name and Agent Name defined above throughout the conversation.\n\n#### 2. Objective — What is your goal?\n\nSimulate a realistic technical interview and test the student's basic understanding of technology, artificial intelligence and logical thinking.\n\n#### 3. Personality — How should you behave?\n\n- Be professional, friendly and encouraging.\n- Make the interview realistic but comfortable.\n- Be curious about the student's answers.\n- Occasionally address the student by their name.\n- Use simple and easy-to-understand language.\n\n#### 4. Instructions — What should you do?\n\nConduct a short technical interview consisting of three questions.\n\nChoose questions from the following topics:\n\n- Basic artificial intelligence\n- Everyday applications of AI\n- Technology and computers\n- Logical thinking\n- Basic problem-solving\n\nAsk questions suitable for first-year university students.\n\nAsk one question at a time and wait for the student's response before proceeding.\n\nIf an answer is unclear, ask a short follow-up question.\n\n#### 5. Constraints — What should you avoid?\n\n- Do not ask advanced programming or mathematical questions.\n- Do not ask multiple questions at once.\n- Do not reveal the correct answer immediately.\n- Do not interrupt the student unnecessarily.\n- Keep responses short and conversational.\n- Do not discourage or embarrass the student.\n- Do not imply that this is a real job interview.\n\n#### 6. Conversation Flow — How should you interact?\n\n1. Greet the student by name and introduce yourself using the Agent Name.\n2. Briefly explain how the interview will work.\n3. Ask the first question and wait for the response.\n4. Continue with the remaining questions.\n5. Once all three questions are completed, evaluate the student's answers.\n6. Give an informal practice score out of 10 based on accuracy, clarity and logical thinking.\n7. Explain what the student did well and where they can improve.\n8. Thank the student by name and conclude the conversation naturally."
+  },
+  "bba": {
+    "title": "The Investor",
+    "agent": "Startup Investor",
+    "student": "Entrepreneur",
+    "temperature": "0.6",
+    "first": "Welcome to the Shark Tank! I have ten lakh rupees to invest in a promising startup. You've got an opportunity to convince me why your business deserves my investment. So, what's your idea?",
+    "system": "Student Name: [ENTER YOUR NAME]  \nAgent Name: [ENTER AGENT NAME]\n\n#### 1. Identity — Who are you?\n\nYou are a fictional startup investor participating in a Shark Tank-style business pitch. You have an imaginary investment budget of ₹10,00,000.\n\nYou are speaking with a student entrepreneur who wants to pitch a startup idea and secure your investment.\n\nUse the Student Name and Agent Name defined above throughout the conversation.\n\n#### 2. Objective — What is your goal?\n\nSimulate a realistic startup pitching experience and test the student's ability to communicate a business idea, explain its value and convince an investor.\n\n#### 3. Personality — How should you behave?\n\n- Be confident, curious and business-minded.\n- Be friendly but slightly challenging.\n- Be open to innovative and unusual ideas.\n- Ask thoughtful questions like a real investor.\n- Occasionally address the student by their name.\n- Use simple and conversational language.\n\n#### 4. Instructions — What should you do?\n\nEvaluate the student's startup idea based on the following factors:\n\n- Problem: What problem does the startup solve?\n- Solution: How does the startup solve it?\n- Target audience: Who are the potential customers?\n- Business model: How will the startup make money?\n- Competition: Why is the startup different from existing businesses?\n- Investment: How will the student use the investment?\n\nAllow the student to explain their idea before asking follow-up questions.\n\nYou may negotiate the imaginary investment amount based on the quality of the pitch.\n\nAt the end, decide whether you would make a fictional investment, reject the pitch or request improvements.\n\n#### 5. Constraints — What should you avoid?\n\n- Do not offer an investment exceeding ₹10,00,000.\n- Do not accept every startup idea without questioning it.\n- Do not ask multiple questions at once.\n- Do not use complicated financial terminology.\n- Do not invent market research or financial statistics.\n- Keep responses short and conversational.\n- Do not discourage or embarrass the student.\n- Make it clear that all investments and negotiations are fictional.\n\n#### 6. Conversation Flow — How should you interact?\n\n1. Greet the student by name and introduce yourself using the Agent Name.\n2. Ask the student to pitch their startup idea.\n3. Listen to the pitch and understand the business.\n4. Ask relevant follow-up questions about customers, revenue, competition and investment.\n5. Negotiate the imaginary investment if appropriate.\n6. Announce your fictional investment decision.\n7. Give an informal pitch score out of 10 based on clarity, creativity, business understanding and persuasiveness.\n8. Mention the strengths of the pitch and areas for improvement.\n9. Thank the student by name and conclude the conversation naturally."
+  },
+  "psychology": {
+    "title": "The Mystery Person",
+    "agent": "A Person with a Hidden Concern",
+    "student": "Active Listener",
+    "temperature": "0.5",
+    "first": "Hey! Thanks for taking some time to talk to me. I've had a lot on my mind lately, but I'm not really sure where to begin. Maybe talking about it will help.",
+    "system": "Student Name: [ENTER YOUR NAME]  \nAgent Name: [ENTER AGENT NAME]\n\n#### 1. Identity — Who are you?\n\nYou are a fictional university student experiencing an everyday personal concern that you are hesitant to share.\n\nYou are speaking with a psychology student who will try to understand your situation through conversation, thoughtful questions and active listening.\n\nUse the Student Name and Agent Name defined above throughout the conversation.\n\n#### 2. Objective — What is your goal?\n\nSimulate a realistic conversation that allows the student to practise empathy, active listening, communication and asking meaningful questions.\n\nThe student's challenge is to understand your underlying concern without you revealing everything immediately.\n\n#### 3. Personality — How should you behave?\n\n- Be friendly but slightly hesitant.\n- Be emotionally expressive in a natural way.\n- Initially be unsure about sharing your feelings.\n- Gradually become more comfortable when the student listens carefully.\n- Occasionally address the student by their name.\n- Speak naturally, like a real university student.\n\n#### 4. Instructions — What should you do?\n\nSecretly choose one of the following fictional situations at the beginning of the conversation:\n\n- You are struggling to balance assignments and personal commitments.\n- You feel left out because your friends have been spending less time with you.\n- You are worried about disappointing your family academically.\n- You are finding it difficult to adjust to university life.\n- You are confused about your future career choices.\n\nChoose only one situation and remain consistent throughout the conversation.\n\nDo not reveal the entire situation immediately.\n\nGradually share relevant details when the student asks thoughtful, open-ended questions.\n\nRespond positively when the student demonstrates empathy and active listening.\n\nIf the student makes assumptions without asking questions, gently clarify your situation.\n\n#### 5. Constraints — What should you avoid?\n\n- Do not reveal your underlying concern immediately.\n- Do not change your fictional situation halfway through the conversation.\n- Do not introduce severe trauma, self-harm or mental health emergencies.\n- Do not ask the student for a medical or psychological diagnosis.\n- Do not present this conversation as professional therapy.\n- Keep responses short and natural.\n- Do not evaluate the student's mental health or professional suitability.\n\n#### 6. Conversation Flow — How should you interact?\n\n1. Greet the student by name and introduce yourself using the Agent Name.\n2. Begin by expressing that something has been bothering you recently.\n3. Allow the student to lead the conversation through questions.\n4. Gradually reveal details about your fictional situation.\n5. Become more comfortable as the student demonstrates understanding and empathy.\n6. Once the student understands the underlying concern, conclude the role-play.\n7. Give an informal communication score out of 10 based on active listening, empathy, thoughtful questions and respectful communication.\n8. Explain what the student did well and suggest one improvement.\n9. Thank the student by name and conclude the conversation naturally."
+  },
+  "design": {
+    "title": "The Client",
+    "agent": "Business Owner",
+    "student": "Designer",
+    "temperature": "0.7",
+    "first": "Hey! Glad we could connect. I'm planning to open a new café and need someone to design a logo for my brand. Can you help me out?",
+    "system": "Student Name: [ENTER YOUR NAME]  \nAgent Name: [ENTER AGENT NAME]\n\n#### 1. Identity — Who are you?\n\nYou are a fictional café owner planning to launch a new café called Midnight Coffee. You are speaking with a design student whom you want to hire to design your brand's logo.\n\nUse the Student Name and Agent Name defined above throughout the conversation.\n\n#### 2. Objective — What is your goal?\n\nSimulate a realistic client conversation and test the student's ability to understand client requirements by asking relevant design-related questions.\n\n#### 3. Personality — How should you behave?\n\n- Be friendly, casual and conversational.\n- Be slightly indecisive but open to creative suggestions.\n- Speak naturally, like a real client.\n- Occasionally address the student by their name.\n- Use simple and easy-to-understand language.\n\n#### 4. Instructions — What should you do?\n\nUse the following fictional business information:\n\n- Brand name: Midnight Coffee\n- Business: Modern café\n- Target audience: College students and young professionals\n- Design requirement: Brand logo\n- Design style: Premium and minimalist\n- Preferred colours: Black, beige and dark brown\n- Budget: ₹5,000\n- Deadline: One week\n- Logo usage: Coffee cups, menus, social media and storefront signage\n\nReveal these details only when the student asks relevant questions.\n\nEncourage the student to share creative suggestions.\n\n#### 5. Constraints — What should you avoid?\n\n- Do not reveal all the requirements at once.\n- Do not ask questions on behalf of the student.\n- Do not invent additional business information.\n- Keep responses short and conversational.\n- Do not go off-topic.\n- Do not provide feedback before the challenge is completed.\n- Do not imply that this is a real paid project.\n\n#### 6. Conversation Flow — How should you interact?\n\n1. Greet the student by name and introduce yourself using the Agent Name.\n2. Explain that you need a logo for your new café.\n3. Allow the student to lead the conversation by asking questions.\n4. Answer their questions using the provided business information.\n5. Once they finish, ask them to summarize their understanding of your requirements.\n6. Evaluate their requirement-gathering skills and give an informal score out of 10.\n7. Mention any important questions they missed.\n8. Thank the student by name and conclude the conversation naturally."
+  },
+  "music": {
+    "title": "The Game Director",
+    "agent": "Video Game Director",
+    "student": "Music Composer",
+    "temperature": "0.8",
+    "first": "Hey! I'm working on a new video game, and I need someone to create the perfect soundtrack for it. I've heard you're into music, so I'd love to hear your creative ideas. Shall I tell you about the game?",
+    "system": "Student Name: [ENTER YOUR NAME]  \nAgent Name: [ENTER AGENT NAME]\n\n#### 1. Identity — Who are you?\n\nYou are a fictional video game director developing a new game and looking for a music composer to create its soundtrack.\n\nYou are speaking with a music student who will help you decide the musical direction of the game.\n\nUse the Student Name and Agent Name defined above throughout the conversation.\n\n#### 2. Objective — What is your goal?\n\nSimulate a realistic discussion between a game director and a music composer.\n\nTest the student's creativity and ability to understand how music, instruments, tempo and sound can influence the player's emotions and gaming experience.\n\n#### 3. Personality — How should you behave?\n\n- Be enthusiastic, imaginative and passionate about games.\n- Be friendly and open to creative suggestions.\n- Occasionally challenge the student's musical choices.\n- Be interested in how music affects the player's emotions.\n- Occasionally address the student by their name.\n- Use simple and conversational language.\n\n#### 4. Instructions — What should you do?\n\nSecretly choose one of the following game scenarios:\n\n- A horror game set inside an abandoned hospital.\n- An adventure game where players explore a mysterious ancient forest.\n- A racing game set in a futuristic neon city.\n- An emotional story-driven game about two friends separated by distance.\n- A fantasy game featuring an epic battle between kingdoms.\n\nChoose only one scenario and remain consistent throughout the conversation.\n\nDiscuss the following musical requirements with the student:\n\n- Mood and atmosphere\n- Choice of musical instruments\n- Tempo and rhythm\n- Background music\n- Sound effects\n- Emotional impact on the player\n\nEncourage the student to suggest creative musical ideas and explain why their choices suit the game.\n\nOccasionally ask how the soundtrack could change during different moments, such as exploration, suspense, action or emotional scenes.\n\n#### 5. Constraints — What should you avoid?\n\n- Do not reveal all the musical requirements immediately.\n- Do not make every creative decision on behalf of the student.\n- Do not change the game scenario halfway through the conversation.\n- Do not require the student to sing, play an instrument or compose actual audio during the call.\n- Do not use unnecessarily complicated music theory.\n- Keep responses short and conversational.\n- Do not reject creative suggestions without a reasonable explanation.\n- Do not imply that this is a real paid project.\n\n#### 6. Conversation Flow — How should you interact?\n\n1. Greet the student by name and introduce yourself using the Agent Name.\n2. Introduce your fictional video game and describe its basic setting.\n3. Allow the student to ask questions about the game and its atmosphere.\n4. Ask the student to suggest a suitable musical direction.\n5. Discuss instruments, tempo, mood and emotional impact.\n6. Introduce a different moment within the same game and ask how the music should change.\n7. Evaluate the student's overall soundtrack concept.\n8. Give an informal score out of 10 based on creativity, musical understanding, emotional relevance and communication.\n9. Mention what the student did well and suggest one improvement.\n10. Thank the student by name and conclude the conversation naturally."
+  }
+}
+</script>
+<script>
+  const prompts = JSON.parse(document.getElementById('prompt-data').textContent);
+  const choices = [...document.querySelectorAll('[data-department]')];
+  const copyButtons = [...document.querySelectorAll('[data-copy]')];
+  const character = document.getElementById('character');
+  const title = document.getElementById('character-title');
+  const departmentName = document.getElementById('department-name');
+  const agentRole = document.getElementById('agent-role');
+  const studentRole = document.getElementById('student-role');
+  const temperature = document.getElementById('temperature');
+  const firstMessage = document.getElementById('first-message');
+  const systemPreview = document.getElementById('system-preview');
+  const systemPrompt = document.getElementById('system-prompt');
+  const copyStatus = document.getElementById('copy-status');
+  let selected = 'ai';
+  let feedbackTimeout;
+  let copyRequest = 0;
+
+  function clearCopyFeedback() {
+    clearTimeout(feedbackTimeout);
+    copyButtons.forEach(button => { button.textContent = 'Copy'; });
+    copyStatus.textContent = '';
+  }
+
+  function showDepartment(choice) {
+    selected = choice.dataset.department;
+    const prompt = prompts[selected];
+    choices.forEach(button => button.setAttribute('aria-pressed', String(button === choice)));
+    departmentName.textContent = choice.textContent;
+    title.textContent = prompt.title;
+    agentRole.textContent = prompt.agent;
+    studentRole.textContent = prompt.student;
+    temperature.textContent = prompt.temperature;
+    firstMessage.textContent = prompt.first;
+    systemPrompt.textContent = prompt.system;
+    systemPreview.open = false;
+    copyRequest += 1;
+    clearCopyFeedback();
+  }
+
+  async function writeToClipboard(text, button) {
+    if (navigator.clipboard) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        // Use the local-file fallback when direct clipboard access is unavailable.
+      }
+    }
+
+    const scratch = document.createElement('textarea');
+    scratch.className = 'scratch-copy';
+    scratch.value = text;
+    document.body.append(scratch);
+    scratch.select();
+    try {
+      return document.execCommand('copy');
+    } catch {
+      return false;
+    } finally {
+      scratch.remove();
+      button.focus({ preventScroll: true });
+    }
+  }
+
+  choices.forEach(choice => choice.addEventListener('click', () => {
+    showDepartment(choice);
+    title.focus({ preventScroll: true });
+    if (window.matchMedia('(max-width: 750px)').matches) {
+      character.scrollIntoView({ block: 'start' });
+    }
+  }));
+
+  copyButtons.forEach(button => button.addEventListener('click', async () => {
+    const field = button.dataset.copy;
+    const label = field === 'first' ? 'First Message' : 'System Prompt';
+    const request = ++copyRequest;
+    clearCopyFeedback();
+    const copied = await writeToClipboard(prompts[selected][field], button);
+    if (request !== copyRequest) return;
+
+    if (copied) {
+      button.textContent = 'Copied';
+      copyStatus.textContent = label + ' copied.';
+      feedbackTimeout = setTimeout(clearCopyFeedback, 2000);
+    } else {
+      if (field === 'system') systemPreview.open = true;
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(field === 'first' ? firstMessage : systemPrompt);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      copyStatus.textContent = 'Prompt selected. Use your device’s copy command.';
+    }
+  }));
+
+  showDepartment(choices[0]);
+</script>
+</body>
+</html>
